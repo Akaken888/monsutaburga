@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORVIENT — Platform SIM UMKM Kuliner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 1 — LANDING                                           ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div id="page-landing">
+
+  <nav class="land-nav" id="land-nav">
+    <div class="land-nav-inner wrap">
+      <div class="brand-mark">
+        <div class="brand-emblem">F</div>
+        <span class="brand-wordmark">FORVIENT</span>
+      </div>
+      <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-ghost-light btn-sm">
+        💬 WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Platform SIM UMKM Kuliner</span>
+        <h1 class="hero-title">Kelola Bisnis Kuliner <em>Lebih Cerdas</em></h1>
+        <p class="hero-desc">
+          Forvient menyatukan pencatatan pesanan, verifikasi pembayaran, dan laporan penjualan dalam satu sistem — dirancang untuk UMKM kuliner Indonesia.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-gold btn-lg" onclick="goTo('page-business')">
+            🏪 Explore Business
+          </button>
+          <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-ghost-light btn-lg">
+            💬 Hubungi Kami
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>1</strong><span>UMKM Aktif</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><strong>100%</strong><span>Berbasis Web</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><strong>0</strong><span>Tagihan Terlewat</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-stack">
+          <div class="hero-img-main">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger" />
+          </div>
+          <div class="hero-img-sm">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&q=80" alt="Fries" />
+          </div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <div>
+              <strong>Pembayaran Terpantau</strong>
+              <small>Status real-time setiap transaksi</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features wrap">
+    <div class="sec-head">
+      <span class="eyebrow eyebrow-dark">Fitur Utama</span>
+      <h2 class="sec-title">Semua yang Dibutuhkan UMKM Kuliner</h2>
+      <p class="sec-desc">Dari pencatatan pesanan hingga laporan bulanan, semua ada di satu tempat.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">📋</div>
+        <h3>Manajemen Pesanan</h3>
+        <p>Catat pesanan dari berbagai saluran dengan kalkulasi total otomatis.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>Verifikasi Pembayaran</h3>
+        <p>Pantau status tiap transaksi — Belum Dibayar, Menunggu, atau Lunas.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Laporan Penjualan</h3>
+        <p>Rekap harian, mingguan, dan bulanan lengkap dengan grafik omzet.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚠️</div>
+        <h3>Alert Pembayaran</h3>
+        <p>Notifikasi langsung jika ada transaksi yang belum terkonfirmasi.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📲</div>
+        <h3>Simulasi QRIS</h3>
+        <p>Alur pembayaran QRIS yang realistis untuk membiasakan operasional kasir.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💾</div>
+        <h3>Data Tersimpan Lokal</h3>
+        <p>Semua data tersimpan di browser — tidak perlu server, langsung pakai.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="land-footer">
+    <div class="wrap">
+      <strong>FORVIENT</strong> — Platform SIM UMKM Kuliner
+      <br />
+      <small>Frederick Jordy · Regina Felicia · Sherish Fayola — FAIDAS Sistem Informasi UPH Medan 2026</small>
+    </div>
+  </footer>
+
+</div><!-- /page-landing -->
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 2 — BUSINESS SELECTION                                ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div id="page-business" class="hidden">
+
+  <nav class="inner-nav">
+    <div class="wrap inner-nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo('page-landing')">← Kembali</button>
+      <div class="brand-mark">
+        <div class="brand-emblem">F</div>
+        <span class="brand-wordmark">FORVIENT</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap biz-page">
+    <div class="sec-head">
+      <span class="eyebrow eyebrow-dark">Pilih Bisnis</span>
+      <h2 class="sec-title">Bisnis yang Menggunakan Forvient</h2>
+      <p class="sec-desc">Pilih bisnis untuk masuk ke dashboard pengelolaan pesanan dan pembayaran.</p>
+    </div>
+
+    <div class="biz-grid">
+      <div class="biz-card" onclick="goTo('page-dashboard')">
+        <div class="biz-cover">
+          <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=600&q=80" alt="Monstar Burgers" />
+          <span class="biz-status-badge">● Aktif</span>
+        </div>
+        <div class="biz-body">
+          <h3 class="biz-name">Monstar Burgers</h3>
+          <p class="biz-loc">📍 UPH Lippo Plaza Lantai 5 · Medan</p>
+          <p class="biz-desc">Burger & sandwich handcrafted dengan kentang goreng premium. Spesialis dine-in dan takeaway di kampus UPH Medan.</p>
+          <div class="biz-enter">Masuk ke Dashboard →</div>
+        </div>
+      </div>
+
+      <div class="biz-card biz-card-soon">
+        <div class="biz-cover biz-cover-empty">
+          <span style="font-size:3rem;">🏪</span>
+        </div>
+        <div class="biz-body">
+          <span class="biz-soon-badge">Segera Hadir</span>
+          <h3 class="biz-name">Bisnis Berikutnya</h3>
+          <p class="biz-desc">Hubungi Forvient untuk mendaftarkan bisnis kuliner Anda.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div><!-- /page-business -->
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 3 — DASHBOARD                                         ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div id="page-dashboard" class="hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">MB</div>
+      <div>
+        <div class="sb-biz-name">Monstar Burgers</div>
+        <div class="sb-via">via Forvient</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <button class="sb-link active" data-panel="overview"      onclick="switchPanel('overview',this)">
+        <span>📊</span> Dashboard
+      </button>
+      <button class="sb-link" data-panel="menu"         onclick="switchPanel('menu',this)">
+        <span>🍔</span> Menu
+      </button>
+      <button class="sb-link" data-panel="new-order"    onclick="switchPanel('new-order',this)">
+        <span>➕</span> Buat Pesanan
+      </button>
+      <button class="sb-link" data-panel="transactions" onclick="switchPanel('transactions',this)">
+        <span>💳</span> Transaksi
+      </button>
+      <button class="sb-link" data-panel="reports"      onclick="switchPanel('reports',this)">
+        <span>📈</span> Laporan
+      </button>
+    </nav>
+    <div class="sb-footer">
+      <button class="sb-back" onclick="goTo('page-business')">← Kembali</button>
+    </div>
+  </aside>
+
+  <!-- Overlay mobile sidebar -->
+  <div id="sb-overlay" class="hidden" onclick="closeSidebar()"></div>
+
+  <!-- Main area -->
+  <div class="dash-main" id="dash-main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <button class="hamburger" onclick="openSidebar()">☰</button>
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-right">
+        <button class="btn-icon" onclick="toggleTheme()" title="Ganti Tema" id="theme-btn">🌙</button>
+        <span class="topbar-date" id="topbar-date"></span>
+      </div>
+    </div>
+
+    <!-- ── PANEL: OVERVIEW ─────────────────────────────── -->
+    <div class="panel active" id="panel-overview">
+      <div class="panel-head">
+        <h2>Dashboard</h2>
+        <p>Ringkasan performa hari ini</p>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert-banner hidden" id="pending-alert">
+        ⚠️ <strong id="alert-txt"></strong>
+        <button class="btn btn-sm" style="margin-left:12px;background:var(--warning);color:#fff;"
+          onclick="switchPanel('transactions', document.querySelector('[data-panel=transactions]'))">
+          Lihat →
+        </button>
+      </div>
+
+      <!-- KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-lbl">Total Pesanan Hari Ini</span>
+          <strong class="kpi-val" id="kpi-total">0</strong>
+          <small class="kpi-sub">Semua status</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">Pendapatan Lunas</span>
+          <strong class="kpi-val" id="kpi-revenue">Rp0</strong>
+          <small class="kpi-sub" id="kpi-rev-detail">Tunai + QRIS</small>
+        </div>
+        <div class="kpi-card kpi-warn">
+          <span class="kpi-lbl">⚠ Pembayaran Tertunda</span>
+          <strong class="kpi-val" id="kpi-pending">0</strong>
+          <small class="kpi-sub text-warn" id="kpi-pending-amt">Belum dikonfirmasi</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">Transaksi Gagal/Batal</span>
+          <strong class="kpi-val" id="kpi-failed">0</strong>
+          <small class="kpi-sub">Dibatalkan</small>
+        </div>
+      </div>
+
+      <!-- Recent orders table -->
+      <div class="card mt-20">
+        <div class="card-hd">
+          <h3>Pesanan Terbaru</h3>
+          <button class="btn btn-ghost btn-sm" onclick="switchPanel('transactions', document.querySelector('[data-panel=transactions]'))">
+            Lihat Semua →
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="recent-tbl">
+            <thead>
+              <tr><th>No.</th><th>Pelanggan</th><th>Total</th><th>Metode</th><th>Status</th><th>Waktu</th></tr>
+            </thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /panel-overview -->
+
+    <!-- ── PANEL: MENU ─────────────────────────────────── -->
+    <div class="panel" id="panel-menu">
+      <div class="panel-head">
+        <h2>Menu Monstar Burgers</h2>
+        <p>Klik item untuk langsung tambah ke pesanan baru</p>
+      </div>
+      <div class="filter-row">
+        <button class="pill active" onclick="filterMenu('all',this)">Semua</button>
+        <button class="pill" onclick="filterMenu('Burger & Sandwich',this)">🥪 Burger & Sandwich</button>
+        <button class="pill" onclick="filterMenu('Kentang Goreng',this)">🍟 Kentang Goreng</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div><!-- /panel-menu -->
+
+    <!-- ── PANEL: NEW ORDER ───────────────────────────── -->
+    <div class="panel" id="panel-new-order">
+      <div class="panel-head">
+        <h2>Buat Pesanan</h2>
+        <p>Pilih menu, isi nama pelanggan, lalu pilih metode pembayaran</p>
+      </div>
+      <div class="order-layout">
+
+        <!-- Left: form + menu picker -->
+        <div class="order-left">
+          <div class="card mb-16">
+            <h3 class="card-mini-title">Data Pelanggan & Pembayaran</h3>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="lbl">Nama Pelanggan *</label>
+                <input type="text" id="o-name" class="inp" placeholder="Contoh: Sherish / Jordy / Regina" />
+              </div>
+              <div class="form-group">
+                <label class="lbl">Metode Pembayaran *</label>
+                <div class="pay-toggle">
+                  <button class="pay-opt selected" id="pay-qris" onclick="selectPayMethod('qris')">
+                    <span style="font-size:1.4rem;">📲</span>
+                    <strong>QRIS</strong>
+                    <small>Bayar scan QR</small>
+                  </button>
+                  <button class="pay-opt" id="pay-cash" onclick="selectPayMethod('cash')">
+                    <span style="font-size:1.4rem;">💵</span>
+                    <strong>Tunai</strong>
+                    <small>Bayar ke kasir</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="lbl">Catatan (opsional)</label>
+              <input type="text" id="o-notes" class="inp" placeholder="Contoh: extra pedas, tanpa bawang" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-mini-title">Pilih Menu</h3>
+            <div class="filter-row">
+              <button class="pill active" onclick="filterOrderMenu('all',this)">Semua</button>
+              <button class="pill" onclick="filterOrderMenu('Burger & Sandwich',this)">Burger</button>
+              <button class="pill" onclick="filterOrderMenu('Kentang Goreng',this)">Kentang</button>
+            </div>
+            <div class="menu-grid menu-grid-sm" id="order-menu-grid"></div>
+          </div>
+        </div>
+
+        <!-- Right: cart -->
+        <div class="order-right">
+          <div class="cart-box">
+            <div class="cart-hd">
+              <h3>Keranjang</h3>
+              <span class="pill-count" id="cart-badge">0 Item</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <div class="cart-empty">
+                <div style="font-size:2.4rem;">🛒</div>
+                <p>Tambahkan menu dari pilihan di kiri.</p>
+              </div>
+            </div>
+            <div class="cart-total-row">
+              <span>Total</span>
+              <strong class="cart-total" id="cart-total">Rp0</strong>
+            </div>
+            <button class="btn btn-primary btn-full mt-10" id="place-btn" onclick="placeOrder()" disabled>
+              Buat Pesanan
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /panel-new-order -->
+
+    <!-- ── PANEL: TRANSACTIONS ────────────────────────── -->
+    <div class="panel" id="panel-transactions">
+      <div class="panel-head">
+        <h2>Transaksi</h2>
+        <p>Verifikasi pembayaran dan pantau status setiap pesanan</p>
+      </div>
+      <div class="filter-row">
+        <select class="inp inp-sm" id="txn-filter" onchange="loadTransactions()">
+          <option value="">Semua Status</option>
+          <option value="pending">Belum Dibayar</option>
+          <option value="waiting">Menunggu Konfirmasi</option>
+          <option value="paid">Lunas</option>
+          <option value="cancelled">Dibatalkan</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="loadTransactions()">↻ Refresh</button>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>No. Pesanan</th><th>Pelanggan</th><th>Item</th>
+                <th>Total</th><th>Metode</th><th>Status</th><th>Waktu</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="txn-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /panel-transactions -->
+
+    <!-- ── PANEL: REPORTS ─────────────────────────────── -->
+    <div class="panel" id="panel-reports">
+      <div class="panel-head">
+        <h2>Laporan Penjualan</h2>
+        <p>Rekap transaksi dan pendapatan per periode</p>
+      </div>
+      <div class="report-tabs">
+        <button class="rtab active" onclick="switchReport('daily',this)">Harian</button>
+        <button class="rtab" onclick="switchReport('weekly',this)">Mingguan</button>
+        <button class="rtab" onclick="switchReport('monthly',this)">Bulanan</button>
+      </div>
+      <div id="report-area"></div>
+    </div><!-- /panel-reports -->
+
+  </div><!-- /dash-main -->
+
+</div><!-- /page-dashboard -->
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  MODAL — PAYMENT FLOW                                       ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div id="pay-modal" class="modal-wrap hidden">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="pay-modal-title">Proses Pembayaran</h3>
+      <button class="modal-close" id="pay-modal-close" onclick="closePayModal()">✕</button>
+    </div>
+    <div id="pay-modal-body"></div>
+    <div class="modal-ft" id="pay-modal-ft"></div>
+  </div>
+</div>
+
+<!-- MODAL — CASH CONFIRM -->
+<div id="cash-modal" class="modal-wrap hidden">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>Konfirmasi Pembayaran Tunai</h3>
+      <button class="modal-close" onclick="closeCashModal()">✕</button>
+    </div>
+    <div id="cash-modal-body"></div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeCashModal()">Batal</button>
+      <button class="btn btn-primary" id="cash-confirm-btn" onclick="confirmCash()">✓ Tandai Lunas</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-wrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
