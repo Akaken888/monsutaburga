@@ -275,6 +275,14 @@ function switchPanel(name, btn) {
     const idx  = tabs[activeReportTab] ?? 0;
     const tabBtns = document.querySelectorAll('.rtab');
     if (tabBtns[idx]) tabBtns[idx].classList.add('active');
+
+    const monthFilter = document.getElementById('report-month-filter');
+    if (activeReportTab === 'monthly') {
+      monthFilter.classList.remove('hidden');
+      populateMonthSelect();
+    } else {
+      monthFilter.classList.add('hidden');
+    }
     loadReport(activeReportTab);
   }
 }
@@ -702,9 +710,19 @@ function retryQrisCheck(orderId, btn) {
    REPORTS
    ══════════════════════════════════════════════════════════════ */
 function switchReport(type, btn) {
-  activeReportTab = type; // simpan tab yang dipilih
+  activeReportTab = type;
   document.querySelectorAll('.rtab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+
+  // Tampilkan/sembunyikan dropdown bulan
+  const monthFilter = document.getElementById('report-month-filter');
+  if (type === 'monthly') {
+    monthFilter.classList.remove('hidden');
+    populateMonthSelect();
+  } else {
+    monthFilter.classList.add('hidden');
+  }
+
   loadReport(type);
 }
 
@@ -770,7 +788,9 @@ function renderWeeklyReport(area) {
 
   const bars = barData.map(b => {
     const h = Math.max((b.rev / maxRev) * 100, 3);
+    const valLbl = b.rev > 0 ? (b.rev >= 1000000 ? (b.rev/1000000).toFixed(1)+'jt' : (b.rev/1000).toFixed(0)+'rb') : '';
     return `<div class="bar-col">
+      <div class="bar-val">${valLbl}</div>
       <div class="bar-fill" style="height:${h}%" data-tip="${rp(b.rev)}"></div>
       <div class="bar-lbl">${b.label}</div>
     </div>`;
@@ -784,41 +804,75 @@ function renderWeeklyReport(area) {
     breakdownByMethod(paid) + ordersTable(list);
 }
 
-function renderMonthlyReport(area) {
-  // Rolling 30 hari terakhir — supaya grafik penuh meski bulan baru berjalan beberapa hari
-  const days = [];
-  for (let i = 29; i >= 0; i--) {
+function populateMonthSelect() {
+  const sel = document.getElementById('month-select');
+  if (!sel) return;
+
+  // Kumpulkan semua bulan unik dari data orders
+  const monthSet = new Set(ORDERS.map(o => o.date.slice(0, 7)));
+  const months   = Array.from(monthSet).sort().reverse();
+
+  const nowPrefix = (() => {
     const d = new Date();
-    d.setDate(d.getDate() - i);
-    days.push(d.toISOString().split('T')[0]);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  })();
+
+  sel.innerHTML = months.map(m => {
+    const [y, mo] = m.split('-');
+    const label = new Date(Number(y), Number(mo) - 1, 1)
+      .toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    return `<option value="${m}" ${m === nowPrefix ? 'selected' : ''}>${label}</option>`;
+  }).join('');
+}
+
+function renderMonthlyReport(area) {
+  const sel    = document.getElementById('month-select');
+  const prefix = sel ? sel.value : (() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  })();
+
+  const [year, month] = prefix.split('-').map(Number);
+
+  // Semua hari dalam bulan yang dipilih
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const days = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    days.push(`${prefix}-${String(d).padStart(2, '0')}`);
   }
-  const list    = ORDERS.filter(o => days.includes(o.date));
+
+  const list    = ORDERS.filter(o => o.date.startsWith(prefix));
   const paid    = list.filter(o => o.status === 'paid');
   const pend    = list.filter(o => o.status !== 'paid' && o.status !== 'cancelled');
   const revenue = paid.reduce((s, o) => s + o.total, 0);
   const pendAmt = pend.reduce((s, o) => s + o.total, 0);
 
-  // Grafik batang per hari (30 hari)
+  // Grafik batang per hari dalam bulan yang dipilih
   const barData = days.map(d => {
     const dayOrders = paid.filter(o => o.date === d);
     const dayRev    = dayOrders.reduce((s, o) => s + o.total, 0);
-    const dayNum    = new Date(d + 'T00:00:00').getDate();
-    const monthStr  = new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+    const dayNum    = Number(d.split('-')[2]);
+    const monthStr  = new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
     return { label: dayNum, rev: dayRev, cnt: dayOrders.length, monthStr };
   });
   const maxRev = Math.max(...barData.map(b => b.rev), 1);
 
   const bars = barData.map(b => {
     const h = Math.max((b.rev / maxRev) * 100, 3);
+    const valLbl = b.rev > 0 ? (b.rev >= 1000000 ? (b.rev/1000000).toFixed(1)+'jt' : (b.rev/1000).toFixed(0)+'rb') : '';
     return `<div class="bar-col">
+      <div class="bar-val">${valLbl}</div>
       <div class="bar-fill" style="height:${h}%" data-tip="${b.monthStr} · ${b.cnt} pesanan · ${rp(b.rev)}"></div>
       <div class="bar-lbl">${b.label}</div>
     </div>`;
   }).join('');
 
+  const monthLabel = new Date(year, month - 1, 1)
+    .toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
   area.innerHTML = reportKpiCards(list.length, paid.length, revenue, pendAmt) +
     `<div class="card mb-16">
-      <div class="card-mini-title" style="margin-bottom:10px;">Omzet 30 Hari Terakhir (per hari)</div>
+      <div class="card-mini-title" style="margin-bottom:10px;">Omzet per Hari — ${monthLabel}</div>
       <div class="bar-chart bar-chart-30">${bars}</div>
     </div>` +
     breakdownByMethod(paid) + ordersTable(list);

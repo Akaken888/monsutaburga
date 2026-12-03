@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background lingkaran -->
+  <circle cx="100" cy="100" r="100" fill="#5E1224"/>
+  <!-- Ring emas -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#B88A44" stroke-width="4"/>
+  <!-- Huruf F -->
+  <text
+    x="100" y="138"
+    font-family="Cormorant Garamond, Georgia, serif"
+    font-size="130"
+    font-weight="700"
+    fill="#FAF7F5"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    letter-spacing="-4"
+  >F</text>
+  <!-- Teks FORVIENT kecil di bawah -->
+  <text
+    x="100" y="172"
+    font-family="'Plus Jakarta Sans', Arial, sans-serif"
+    font-size="18"
+    font-weight="600"
+    fill="#B88A44"
+    text-anchor="middle"
+    letter-spacing="6"
+  >FORVIENT</text>
+</svg>
