@@ -47,8 +47,7 @@ function loadOrders() {
     const raw = localStorage.getItem(LS_KEY);
     if (!raw) return seedOrders();
     const data = JSON.parse(raw);
-    // Data lama (tidak ada transaksi hari ini) → generate ulang supaya demo selalu hidup
-    if (!Array.isArray(data) || !data.some(o => o.date === todayStr())) return seedOrders();
+    if (!Array.isArray(data) || data.length === 0) return seedOrders();
     return data;
   } catch (_) {
     return seedOrders();
